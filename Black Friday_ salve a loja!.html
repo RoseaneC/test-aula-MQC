@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Friday: salve a loja!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#034E64; --orange:#FF993A; --gold:#FEB909; --bege:#E8E3DF; --red:#D6452F; --green:#2E9E5B;
+  --bg:#F6F3EF; --surface:#FFFFFF; --ink:#163F4C; --mute:#5E7A84; --line:rgba(3,78,100,.14); --chip:#FFFFFF; --road:#DDD6CE;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#062A35; --surface:#0B3644; --ink:#EEF3F4; --mute:#A9C0C7; --line:rgba(255,255,255,.14); --bege:#174554; --chip:#0F4252; --road:#1B5364; color-scheme: dark; }
+}
+:root[data-theme="dark"]{ --bg:#062A35; --surface:#0B3644; --ink:#EEF3F4; --mute:#A9C0C7; --line:rgba(255,255,255,.14); --bege:#174554; --chip:#0F4252; --road:#1B5364; color-scheme: dark; }
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-variation-settings:"opsz" 24;-webkit-font-smoothing:antialiased}
+.emo{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;font-style:normal}
+.wrap{max-width:1560px;margin:0 auto;padding:22px 30px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(38px,4.4vw,68px);line-height:.9;letter-spacing:-.025em}
+h1 span{color:var(--orange)}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.team{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 8px 6px 14px}
+.team b{font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:38px;line-height:1;min-width:36px;text-align:center;color:var(--orange)}
+.team input{font:inherit;font-weight:700;font-size:16px;border:none;background:transparent;color:var(--ink);width:104px;border-bottom:2px dashed var(--line);padding:2px 0}
+.team input:focus{outline:none;border-bottom-color:var(--orange)}
+.team button{font:inherit;font-weight:800;width:38px;height:38px;border-radius:12px;border:none;cursor:pointer;background:var(--bege);color:var(--ink);font-size:20px}
+.team button.plus{background:var(--orange);color:#163F4C}
+.winbtn{font:inherit;font-weight:800;font-size:18px;border:none;border-radius:999px;padding:12px 20px;background:var(--gold);color:#163F4C;cursor:pointer}
+/* painel da loja */
+.road{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:20px 26px 18px;margin-bottom:18px}
+.road .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.road .lbl b{font-weight:800;font-variation-settings:"wdth" 80;font-size:24px}
+.road .lbl span{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:24px;color:var(--mute)}
+.lane{position:relative;height:74px;margin-top:10px}
+.lane .bar{position:absolute;left:0;right:0;top:34px;height:12px;border-radius:6px;background:var(--road)}
+.lane .fill{position:absolute;left:0;top:34px;height:12px;border-radius:6px;background:var(--orange);width:0;transition:width .7s ease}
+.lane .stop{position:absolute;top:26px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--surface);border:5px solid var(--road);transition:border-color .4s,background .4s}
+.lane .stop.done{border-color:var(--orange);background:var(--orange)}
+.lane .moto{position:absolute;top:-8px;margin-left:-26px;font-size:46px;line-height:1;transition:left .7s ease}
+.dash{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.kpi{flex:1;min-width:150px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 16px}
+.kpi small{display:block;font-size:15px;font-weight:700;color:var(--mute)}
+.kpi b{font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:40px;line-height:1.05;color:var(--ink)}
+.st{display:flex;align-items:center;gap:12px;border-radius:18px;padding:10px 20px;font-weight:800;font-size:24px;background:var(--green);color:#fff}
+.st .dot{width:16px;height:16px;border-radius:50%;background:#fff}
+.st.off{background:var(--red);animation:shake .4s}
+.lane .home{position:absolute;right:-6px;top:-8px;font-size:46px;line-height:1}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:24px 26px}
+.kind{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:8px 18px;border-radius:999px;background:var(--teal);color:#fff}
+.kind.api{background:var(--orange);color:#163F4C}.kind.ag{background:var(--gold);color:#163F4C}
+.num{font-weight:700;font-size:17px;color:var(--mute);margin-left:12px}
+#prob{margin:14px 0 0;font-weight:800;font-variation-settings:"wdth" 80,"opsz" 72;font-size:clamp(30px,3vw,48px);line-height:1.08}
+#ask{margin:10px 0 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(22px,2vw,30px);color:var(--teal)}
+:root[data-theme="dark"] #ask{color:var(--gold)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #ask{color:var(--gold)}}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:16px;text-align:left;font:inherit;cursor:pointer;border:3px solid var(--line);background:var(--chip);color:var(--ink);border-radius:20px;padding:14px 18px;font-size:clamp(20px,1.9vw,28px);font-weight:600;line-height:1.25}
+.opt .l{flex:none;width:46px;height:46px;border-radius:50%;background:var(--bege);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.opt:hover{border-color:var(--orange)}
+.opt.ok{border-color:var(--green);background:rgba(46,158,91,.12)}.opt.ok .l{background:var(--green);color:#fff}
+.opt.no{border-color:var(--red);animation:shake .4s}.opt.no .l{background:var(--red);color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.feedback{min-height:34px;margin-top:12px;font-weight:700;font-size:21px}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.next{font:inherit;font-weight:800;font-size:22px;border:none;border-radius:999px;padding:14px 28px;cursor:pointer;background:var(--orange);color:#163F4C;margin-top:8px}
+.ghost{font:inherit;font-weight:600;font-size:16px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.side h3{margin:0;font-weight:800;font-variation-settings:"wdth" 80;font-size:24px}
+.why{margin-top:14px;border-radius:20px;padding:18px 22px;background:var(--bege);font-size:22px;line-height:1.4;min-height:120px}
+.why b{display:block;font-size:17px;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.log{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.log li{display:flex;align-items:center;gap:14px;border-radius:18px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);font-size:19px;font-weight:600;animation:pop .4s ease}
+.log li .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:24px}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.done{display:none;margin-top:16px;border-radius:22px;padding:20px 24px;background:var(--orange);color:#163F4C}
+.done.show{display:block;animation:pop .5s ease}
+.done .k{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:28px;margin:0}
+.done .big{margin:4px 0 0;font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(40px,4.4vw,70px);line-height:.95}
+/* vencedor */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;background:#032F3C;color:#fff;text-align:center;padding:40px;overflow:hidden}
+.ov.show{display:flex}
+.ov .k{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(30px,4vw,58px);color:var(--gold);margin:0}
+.drum{font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(90px,14vw,220px);line-height:1;margin-top:10px}
+.ov .name{font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(70px,10vw,180px);line-height:.92;margin:18px 0 0;color:var(--orange);opacity:0;transform:scale(.4)}
+.ov .name.in{animation:boom .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes boom{to{opacity:1;transform:scale(1)}}
+.ov .pts{font-size:clamp(24px,2.6vw,38px);font-weight:700;margin:14px 0 0;opacity:0;transition:opacity .6s .4s}
+.ov .pts.in{opacity:1}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:40px;opacity:0;transition:opacity .6s .9s}
+.podium.in{opacity:1}
+.podium div{width:180px;border-radius:18px 18px 0 0;background:rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;font-weight:700;font-size:20px}
+.podium div b{font-size:46px;color:var(--gold);line-height:1}
+.ov .close{position:absolute;top:24px;right:28px;font:inherit;font-weight:700;font-size:18px;border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:10px 18px;cursor:pointer}
+.cf{position:absolute;top:-30px;width:14px;height:22px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.lane .fill,.lane .moto{transition:none}.opt.no{animation:none}.ov .name.in{animation:none;opacity:1;transform:none}.cf{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Black Friday: <span>salve a loja!</span> <span class="emo">🛍️</span></h1>
+    <div class="score" id="score" aria-label="Placar dos times"></div>
+    <button class="winbtn" id="winBtn" type="button"><span class="emo">🏆</span> Revelar vencedor</button>
+  </header>
+
+  <section class="road" aria-label="Painel da loja">
+    <div class="lbl"><b>Loja Florescer · noite de Black Friday</b><span id="roadMsg">Resolvam os chamados para a loja não cair.</span></div>
+    <div class="dash">
+      <div class="st on" id="stBox"><span class="dot"></span><b id="stTxt">LOJA NO AR</b></div>
+      <div class="kpi"><small>Horário</small><b id="kHora">20:00</b></div>
+      <div class="kpi"><small>Visitantes agora</small><b id="kVis">120</b></div>
+      <div class="kpi"><small>Vendas da noite</small><b id="kVen">R$ 0</b></div>
+      <div class="kpi"><small>Servidores ligados</small><b id="kSrv">1</b></div>
+    </div>
+    <div class="lane" id="lane"><div class="bar"></div><div class="fill" id="fill"></div><span class="moto emo" id="moto" aria-hidden="true">🛒</span><span class="home emo" aria-hidden="true">🏆</span></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <span class="kind" id="kind"></span><span class="num" id="num"></span><span class="num" id="rod"></span>
+      <p id="prob"></p>
+      <p id="ask"></p>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="row-actions">
+        <button class="next" id="nextBtn" type="button" hidden>Próximo chamado</button>
+        <button class="ghost" id="resetBtn" type="button">Recomeçar o jogo</button>
+      </div>
+      <div class="done" id="done" aria-live="polite"><p class="k">Todos os chamados resolvidos!</p><p class="big">A loja sobreviveu! <span class="emo">🛍️</span></p>
+        <div class="row-actions"><button class="next" id="winBtn2" type="button" style="background:#163F4C;color:#fff"><span class="emo">🏆</span> Revelar o time vencedor</button></div></div>
+    </section>
+
+    <aside class="panel side">
+      <h3>Por que essa é a certa?</h3>
+      <div class="why" id="why"><b>DICA</b>Leiam o chamado em voz alta, conversem no time e respondam juntos no “3, 2, 1, já!”. Se a turma acertar de primeira, todos os times pontuam sozinhos.</div>
+      <h3 style="margin-top:22px">O que já aconteceu na loja</h3>
+      <ul class="log" id="log"></ul>
+    </aside>
+  </div>
+</div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Time vencedor">
+  <button class="close" id="ovClose" type="button">Fechar</button>
+  <p class="k" id="ovK"></p>
+  <div class="drum" id="drum"></div>
+  <p class="name" id="ovName"></p>
+  <p class="pts" id="ovPts"></p>
+  <div class="podium" id="podium"></div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const R=[
+    {k:"auto",kind:"Infraestrutura",prob:"A loja vai abrir para a Black Friday. Onde o site vai morar?",ask:"Qual é a melhor casa para o site?",
+     opts:["No notebook da dona, ligado na sala","Num serviço de nuvem","Num pen drive bem guardado"],ok:1,
+     why:"O notebook desliga, esquenta e depende da internet de casa. Na nuvem, o site fica em computadores ligados 24 horas, feitos para isso.",log:["☁️","Site hospedado na nuvem"],d:["20:30","480","R$ 1.200","1"]},
+    {k:"auto",kind:"Infraestrutura",prob:"A dona quer comprar um servidor de R$ 30 mil só para aguentar a Black Friday.",ask:"O que vocês aconselham?",
+     opts:["Comprar logo: é investimento","Desistir de vender na Black Friday","Alugar na nuvem só nos dias de pico"],ok:2,
+     why:"Na nuvem você aluga a potência só quando precisa. Depois da promoção, devolve e para de pagar. É como alugar um salão só para a festa.",log:["💸","R$ 30 mil economizados"],d:["21:15","1.900","R$ 6.800","2"]},
+    {k:"auto",kind:"Infraestrutura",prob:"Um cliente perguntou: “o que é esse tal de data center?”",ask:"Qual é a resposta certa?",
+     opts:["Um galpão cheio de computadores ligados 24 horas","Uma nuvem de verdade, lá no céu","Um aplicativo de celular"],ok:0,
+     why:"A nuvem tem endereço: são galpões enormes, com milhares de computadores, energia, refrigeração e segurança o tempo todo.",log:["🏢","Cliente entendeu o que é data center"],d:["22:00","4.300","R$ 15.400","2"]},
+    {k:"api",kind:"Nuvem",prob:"A loja precisa de um e-mail e de uma planilha, prontos para usar, sem instalar nada.",ask:"Que tipo de serviço é esse?",
+     opts:["Alugar só as máquinas e montar tudo (IaaS)","Software pronto: é só entrar e usar (SaaS)","Comprar um servidor próprio"],ok:1,
+     why:"É o restaurante da pizza: você só senta e come. E-mail, planilha online e streaming são softwares prontos na nuvem (SaaS).",log:["📧","E-mail e planilha no ar em minutos"],d:["22:40","7.800","R$ 31.000","3"]},
+    {k:"api",kind:"Nuvem",prob:"A conta da nuvem veio alta: três servidores de teste ficaram ligados o mês inteiro, sem uso.",ask:"O que fazer?",
+     opts:["Pagar e deixar pra lá","Trocar de empresa de nuvem","Desligar o que não usa e criar um alerta de gasto"],ok:2,
+     why:"Na nuvem, o que fica ligado é cobrado, igual à luz acesa. Desligar o que não usa e ter alerta de gasto evita susto na fatura.",log:["🔌","Servidores de teste desligados"],d:["23:10","12.500","R$ 52.000","3"]},
+    {k:"api",kind:"Nuvem",prob:"Os clientes são do Brasil, mas o site está num data center em outro continente. Está lento.",ask:"Como resolver?",
+     opts:["Mover o site para um data center no Brasil","Pedir paciência aos clientes","Desligar o site de madrugada"],ok:0,
+     why:"Quanto mais perto o data center, mais rápido o site carrega. As grandes nuvens têm regiões no mundo todo, inclusive no Brasil.",log:["🇧🇷","Site movido para perto dos clientes"],d:["23:45","21.000","R$ 88.000","4"]},
+    {k:"ag",kind:"Escala",prob:"Meia-noite! 50 mil pessoas entraram no site ao mesmo tempo.",ask:"O que a loja faz?",
+     opts:["Fecha o site por uma hora","Liga mais servidores para dividir a fila","Reinicia o site e torce"],ok:1,
+     why:"Isso é escalar: como abrir mais caixas no mercado quando a fila cresce. Na nuvem, dá para fazer isso em minutos, até automático.",log:["🚀","Mais servidores ligados na hora do pico"],d:["00:05","50.000","R$ 240.000","20"]},
+    {k:"ag",kind:"Escala",prob:"Faltou energia em um data center inteiro onde a loja estava.",ask:"O que acontece com o site?",
+     opts:["Acabou: é só avisar no Instagram","Espera a energia voltar","Continua no ar: existe uma cópia em outro lugar"],ok:2,
+     why:"Não se guarda todos os ovos na mesma cesta. Com cópias em outro data center, um assume quando o outro cai.",log:["🧺","Cópia em outra região assumiu"],d:["00:40","46.000","R$ 395.000","20"]},
+    {k:"ag",kind:"Escala",prob:"A Black Friday acabou. O movimento voltou ao normal, mas 20 servidores continuam ligados.",ask:"E agora?",
+     opts:["Diminuir os servidores: pagar só pelo que usa","Deixar tudo ligado, por garantia","Comprar mais servidores para o ano que vem"],ok:0,
+     why:"A graça da nuvem é crescer e diminuir. Quem esquece ligado paga a conta, quem ajusta paga só o que usou.",log:["📉","Servidores reduzidos depois do pico"],d:["02:00","900","R$ 412.000","2"]}
+  ];
+  const TEAMS=[{n:"Time 1",s:0},{n:"Time 2",s:0},{n:"Time 3",s:0},{n:"Time 4",s:0},{n:"Time 5",s:0}];
+  let ri=0, solved=0, missed=false;
+
+  function renderScore(){
+    const box=$("score"); box.innerHTML="";
+    TEAMS.forEach((t,i)=>{
+      const d=document.createElement("div"); d.className="team";
+      const sp=document.createElement("input"); sp.value=t.n; sp.maxLength=18; sp.setAttribute("aria-label","Nome do time "+(i+1)); sp.oninput=()=>{t.n=sp.value.trim()||("Time "+(i+1));};
+      const minus=document.createElement("button"); minus.type="button"; minus.textContent="−"; minus.setAttribute("aria-label","Tirar ponto do time "+(i+1));
+      const b=document.createElement("b"); b.textContent=t.s;
+      const plus=document.createElement("button"); plus.type="button"; plus.className="plus"; plus.textContent="+"; plus.setAttribute("aria-label","Dar ponto para o time "+(i+1));
+      minus.onclick=()=>{t.s=Math.max(0,t.s-1);b.textContent=t.s;}; plus.onclick=()=>{t.s++;b.textContent=t.s;};
+      d.append(sp,minus,b,plus); box.appendChild(d);
+    });
+  }
+  function setDash(d){ $("kHora").textContent=d[0]; $("kVis").textContent=d[1]; $("kVen").textContent=d[2]; $("kSrv").textContent=d[3]; }
+  function buildLane(){
+    const lane=$("lane"); lane.querySelectorAll(".stop").forEach(e=>e.remove());
+    for(let i=1;i<=R.length;i++){ const s=document.createElement("i"); s.className="stop"; s.style.left=(i/R.length*96)+"%"; s.dataset.i=i; lane.appendChild(s); }
+  }
+  function updateLane(){
+    const pct=solved/R.length*96;
+    $("fill").style.width=pct+"%"; $("moto").style.left=pct+"%";
+    $("lane").querySelectorAll(".stop").forEach(s=>s.classList.toggle("done",Number(s.dataset.i)<=solved));
+    $("roadMsg").textContent=solved===R.length?"A loja sobreviveu à Black Friday!":"Faltam "+(R.length-solved)+(R.length-solved===1?" chamado":" chamados")+" para o fim da noite.";
+  }
+  function renderRound(){
+    const r=R[ri];
+    const k=$("kind"); k.textContent=r.kind; k.className="kind"+(r.k==="api"?" api":r.k==="ag"?" ag":"");
+    $("num").textContent="Chamado "+(ri+1)+" de "+R.length; $("rod").textContent="· Rodada "+(Math.floor(ri/3)+1)+" de 3";
+    $("prob").textContent=r.prob; $("ask").textContent=r.ask;
+    missed=false; $("feedback").textContent=""; $("feedback").className="feedback"; $("nextBtn").hidden=true;
+    const box=$("opts"); box.innerHTML="";
+    r.opts.forEach((o,i)=>{
+      const b=document.createElement("button"); b.type="button"; b.className="opt";
+      const l=document.createElement("span"); l.className="l"; l.textContent="ABC"[i];
+      const t=document.createElement("span"); t.textContent=o;
+      b.append(l,t); b.onclick=()=>choose(i,b); box.appendChild(b);
+    });
+  }
+  function choose(i,btn){
+    const r=R[ri]; if(btn.disabled) return;
+    if(i!==r.ok){
+      btn.classList.remove("no"); void btn.offsetWidth; btn.classList.add("no");
+      $("feedback").textContent="O site caiu! Tentem de novo, rápido."; $("feedback").className="feedback bad"; $("stBox").className="st off"; $("stTxt").textContent="SITE FORA DO AR"; missed=true; return;
+    }
+    btn.classList.add("ok"); $("opts").querySelectorAll(".opt").forEach(b=>b.disabled=true);
+    solved++; updateLane(); setDash(r.d); $("stBox").className="st on"; $("stTxt").textContent="LOJA NO AR";
+    if(!missed){ TEAMS.forEach(t=>t.s++); renderScore(); $("feedback").textContent="Isso! Ponto para todos os times. Se algum errou, tire no −."; } else { $("feedback").textContent="Agora sim! Como a primeira resposta estava errada, dê o ponto no + só para quem acertou."; } $("feedback").className="feedback good";
+    const w=$("why"); w.innerHTML=""; const lb=document.createElement("b"); lb.textContent="RESPOSTA "+"ABC"[r.ok]; w.append(lb,r.why);
+    const li=document.createElement("li"); const ic=document.createElement("span"); ic.className="ic emo"; ic.textContent=r.log[0]; li.append(ic,r.log[1]); $("log").prepend(li);
+    if(ri<R.length-1){ const nx=R[ri+1]; const fim=nx.k!==r.k; $("nextBtn").textContent=fim?("Começar a rodada: "+nx.kind):"Próximo chamado"; if(fim){ $("feedback").textContent+=" Fim da rodada “"+r.kind+"”: voltem para a aula."; } $("nextBtn").hidden=false; $("nextBtn").focus(); }
+    else { $("done").classList.add("show"); }
+  }
+  function start(){ ri=0; solved=0; setDash(["20:00","120","R$ 0","1"]); $("stBox").className="st on"; $("stTxt").textContent="LOJA NO AR"; $("log").innerHTML=""; $("done").classList.remove("show");
+    const w=$("why"); w.innerHTML=""; const lb=document.createElement("b"); lb.textContent="DICA"; w.append(lb,"Leiam o chamado em voz alta, conversem no time e respondam juntos no “3, 2, 1, já!”. Se a turma acertar de primeira, todos os times pontuam sozinhos.");
+    buildLane(); updateLane(); renderRound(); }
+  $("nextBtn").onclick=()=>{ ri++; renderRound(); };
+  $("resetBtn").onclick=()=>{ if(confirm("Recomeçar o jogo? O placar dos times continua.")) start(); };
+
+  let drumTimer=null;
+  function showWinner(){
+    const ov=$("ov"); ov.classList.add("show");
+    const sorted=TEAMS.map(t=>({n:t.n,s:t.s})).sort((a,b)=>b.s-a.s);
+    const top=sorted[0].s, winners=sorted.filter(t=>t.s===top);
+    ["ovName","ovPts","podium"].forEach(id=>$(id).classList.remove("in"));
+    $("ovName").textContent=""; $("ovPts").textContent=""; $("podium").innerHTML="";
+    $("ovK").textContent="E o time vencedor é...";
+    const drum=$("drum"); drum.style.display="block"; let n=3; drum.textContent=n;
+    clearInterval(drumTimer);
+    drumTimer=setInterval(()=>{ n--; if(n>0){ drum.textContent=n; } else { clearInterval(drumTimer); drum.style.display="none"; reveal(); } },850);
+    function reveal(){
+      if(top===0){ $("ovK").textContent="Ninguém pontuou ainda!"; $("ovName").textContent="Bora jogar?"; }
+      else if(winners.length>1){ $("ovK").textContent="Deu empate! Quem venceu foi..."; $("ovName").textContent=winners.map(w=>w.n).join(" e "); $("ovPts").textContent=top+(top===1?" ponto cada":" pontos cada"); }
+      else { $("ovName").textContent=winners[0].n+" 🏆"; $("ovPts").textContent=top+(top===1?" ponto":" pontos")+". Os reis e rainhas da nuvem!"; }
+      $("ovName").classList.add("in"); $("ovPts").classList.add("in");
+      const pod=$("podium"); const order=sorted.length===5?[3,1,0,2,4]:sorted.length===3?[1,0,2]:sorted.map((_,i)=>i); const hs=[230,185,150,120,100];
+      order.forEach(i=>{ const t=sorted[i]; const d=document.createElement("div"); d.style.height=(hs[i]||120)+"px"; const b=document.createElement("b"); b.textContent=(i+1)+"º"; const s=document.createElement("span"); s.textContent=t.n; const p=document.createElement("span"); p.textContent=t.s+(t.s===1?" ponto":" pontos"); p.style.opacity=".75"; d.append(b,s,p); pod.appendChild(d); });
+      pod.classList.add("in");
+      if(top>0) confetti();
+    }
+  }
+  function confetti(){
+    const ov=$("ov"); const cols=["#FF993A","#FEB909","#E8E3DF","#FFFFFF","#2E9E5B"];
+    for(let i=0;i<150;i++){ const c=document.createElement("i"); c.className="cf"; c.style.left=(Math.random()*100)+"vw"; c.style.background=cols[i%cols.length]; c.style.animationDuration=(2.5+Math.random()*2.5)+"s"; c.style.animationDelay=(Math.random()*1.2)+"s"; ov.appendChild(c); setTimeout(()=>c.remove(),6500); }
+  }
+  $("winBtn").onclick=showWinner; $("winBtn2").onclick=showWinner;
+  $("ovClose").onclick=()=>{ clearInterval(drumTimer); $("ov").classList.remove("show"); };
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && $("ov").classList.contains("show")) $("ovClose").click(); });
+  renderScore(); start();
+})();
+</script>
+</body>
+</html>
